@@ -16,7 +16,7 @@ const zSecrets = z.object({
 const app = new Hono<{ Bindings: Bindings }>()
 
 app.use("/api/*", cors({
-  origin: "http://localhost:5173",
+  origin: "https://ghostnote-two.vercel.app",
 }))
 
 app.post("/api/secrets", zValidator('json', zSecrets), async (c) => {
